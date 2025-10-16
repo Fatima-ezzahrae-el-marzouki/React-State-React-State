@@ -1,25 +1,63 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { Component } from "react";
+import Profile from "./Profile";
+import "./App.css";
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
+class App extends Component {
+  state = {
+    person: {
+      fullName: "Cristiano Ronaldo",
+      bio: "Professional football player from Portugal. Known for his determination and goal-scoring ability.",
+      imgSrc: "https://upload.wikimedia.org/wikipedia/commons/8/8c/Cristiano_Ronaldo_2018.jpg",
+      profession: "Football Player",
+    },
+    shows: false,
+    mountedTime: 0,
+  };
+
+  toggleShow = () => {
+    this.setState({ shows: !this.state.shows });
+  };
+
+  componentDidMount() {
+    this.interval = setInterval(() => {
+      this.setState((prevState) => ({
+        mountedTime: prevState.mountedTime + 1,
+      }));
+    }, 1000);
+  }
+
+  componentWillUnmount() {
+    clearInterval(this.interval);
+  }
+
+  render() {
+  const { person, shows, mountedTime } = this.state;
+
+    return (
+      <div style={{ textAlign: "center", marginTop: "50px" }}>
+        <h1>🧑‍💻 React Class Component Checkpoint</h1>
+
+        <p>⏱ Time since mounted: {mountedTime} seconds</p>
+
+        <button
+          onClick={this.toggleShow}
+          style={{
+            padding: "10px 20px",
+            backgroundColor: "#007bff",
+            color: "white",
+            border: "none",
+            borderRadius: "8px",
+            cursor: "pointer",
+          }}
         >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+          {shows ? "Hide Profile" : "Show Profile"}
+        </button>
+
+        {/* ✅ Use the Profile component here */}
+  {shows && <Profile {...person} />}
+      </div>
+    );
+  }
 }
 
 export default App;
